@@ -164,28 +164,45 @@ a:active {
   width: 12%;
   min-width: 80px;
   height: 35px;
-  border: none;
+  border: 2px solid var(--text-muted);
+  background-color: var(--bg-main);
   border-radius: 10px;
-  background-color: var(--point-mint);
-  color: black;
+  color: var(--text-muted);
   font-size: clamp(14px, 4vw, 16px);
   font-weight: 700;
   margin-right: auto;
 }
 
-.board-write-btn:hover {
-  background-color: #00e18e;
+.board-write-btn.btn-default:focus {
+  background-color: var(--bg-main);
+  color: var(--text-muted);
+  border-color: var(--text-muted);
 }
 
-:root[data-theme="light"] .board-write-btn {
-  border: 2px solid var(--point-mint);
+.board-write-btn.btn-default:hover,
+.board-write-btn.btn-default:active,
+.board-write-btn.btn-default.active,
+.board-write-btn.btn-default:active:focus,
+.board-write-btn.btn-default.active:focus {
+  background-color: var(--bg-main);
+  color: var(--point-mint);
+  border-color: var(--point-mint);
+}
+
+:root[data-theme="light"] .board-write-btn.btn-default,
+:root[data-theme="light"] .board-write-btn.btn-default:focus {
+  border: 2px solid var(--text-muted);
+  background-color: #ffffff;
+}
+
+:root[data-theme="light"] .board-write-btn.btn-default:hover,
+:root[data-theme="light"] .board-write-btn.btn-default:active,
+:root[data-theme="light"] .board-write-btn.btn-default.active,
+:root[data-theme="light"] .board-write-btn.btn-default:active:focus,
+:root[data-theme="light"] .board-write-btn.btn-default.active:focus {
   background-color: #ffffff;
   color: var(--point-mint);
-}
-
-:root[data-theme="light"] .board-write-btn:hover {
-  background-color: #f9f9f9;
-  color: var(--point-mint);
+  border: 2px solid var(--point-mint);
 }
 
 /*------
@@ -294,6 +311,10 @@ a:active {
   line-height: 1.4;
 }
 
+.board-list-header {
+  border-bottom: 1px solid var(--border-color);
+}
+
 .board-list-header span {
   min-width: 0;
   text-align: right;
@@ -358,13 +379,38 @@ a:active {
 }
 
 :root[data-theme="light"] .board-link:hover .board-card {
-  background-color: #eef1f4;
+  background-color: var(--bg-box);
+}
+
+.board-card.board-card-pinned {
+  background-color: #3d3d3d;
+}
+
+.board-link:hover .board-card.board-card-pinned {
+  background-color: #474747;
+}
+
+:root[data-theme="light"] .board-card.board-card-pinned {
+  background-color: #f1f3f5;
+}
+
+:root[data-theme="light"] .board-link:hover .board-card.board-card-pinned {
+  background-color: #e7eaed;
 }
 
 /* 말머리 */
 .board-title-prefix {
   color: var(--point-mint);
-  font-weight: 700;
+  font-weight: 400;
+}
+
+input[type="checkbox"].board-pin-checkbox {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  margin: 0;
+  accent-color: var(--point-mint);
+  cursor: pointer;
 }
 
 .maintenance-period-text {
@@ -390,21 +436,29 @@ a:active {
   white-space: nowrap;
 }
 
-/* 상세 페이지 제목 앞 말머리 */
-.board-category-tag {
+:root[data-theme="light"] .board-category {
+  border: 1px solid rgba(38, 151, 97, 0.34);
+  background-color: var(--bg-main);
   color: var(--point-mint);
-  font-weight: 700;
 }
 
 .board-list-category {
   min-width: 0;
   color: var(--text-muted);
   font-size: 14px;
-  font-weight: 700;
+  font-weight: 400;
   line-height: 1.4;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+.notice-list-category {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  overflow: visible;
 }
 
 /* 글 제목 */
@@ -413,7 +467,7 @@ a:active {
   margin: 0;
   color: var(--text-main);
   font-size: 15px;
-  font-weight: 700;
+  font-weight: 400;
   line-height: 1.4;
   text-align: left;
   white-space: nowrap;
@@ -421,7 +475,7 @@ a:active {
   text-overflow: ellipsis;
 }
 
-.board-link:hover .board-title {
+.board-link:hover {
   color: var(--point-mint);
 }
 
@@ -429,7 +483,7 @@ a:active {
   min-width: 0;
   color: var(--text-main);
   font-size: 13px;
-  font-weight: 600;
+  font-weight: 400;
   line-height: 1.4;
   text-align: right;
   white-space: nowrap;
@@ -443,10 +497,15 @@ a:active {
   margin: 0;
   color: #bdbdbd;
   font-size: 13px;
-  font-weight: 600;
+  font-weight: 400;
   line-height: 1.4;
   text-align: right;
   white-space: nowrap;
+}
+
+:root[data-theme="light"] .board-date,
+:root[data-theme="light"] .board-stat {
+  color: #747b82;
 }
 
 @media (max-width: 900px) and (min-width: 769px) {
@@ -465,6 +524,7 @@ a:active {
 
   .board-list-header {
     padding-inline: 8px;
+    border-bottom: 1px solid var(--border-color);
   }
 
   .board-card {
@@ -598,6 +658,11 @@ a:active {
 
   .board-list-category::after {
     content: "]";
+  }
+
+  .notice-list-category {
+    justify-content: flex-start;
+    gap: 4px;
   }
 
   .board-title {
